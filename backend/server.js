@@ -3,10 +3,19 @@ const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
 require("dotenv").config();
+
 const nodemailer = require("nodemailer");
+const { createClient } = require("@supabase/supabase-js");
+
+// Supabase Configuration
+const supabase = createClient(
+    process.env.SUPABASE_URL,
+    process.env.SUPABASE_SECRET_KEY
+);
 
 const app = express();
 const PORT = 5000;
+
 // Email configuration
 const transporter = nodemailer.createTransport({
     service: "gmail",
@@ -29,17 +38,12 @@ app.use(express.json());
 
 // JSON database files
 const productsFile = path.join(__dirname, "data", "products.json");
-const ordersFile = path.join(__dirname, "data", "orders.json");
 
 // Read JSON data
 function readData(file) {
     return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
-// Save JSON data
-function saveData(file, data) {
-    fs.writeFileSync(file, JSON.stringify(data, null, 2));
-}
 
 // Home route
 app.get("/", (req, res) => {
@@ -58,12 +62,25 @@ app.get("/api/products", (req, res) => {
     }
 });
 
-// Get all orders
-app.get("/api/orders", (req, res) => {
+// Get all orders from Supabase
+app.get("/api/orders", async (req, res) => {
     try {
-        const orders = readData(ordersFile);
+        const { data, error } = await supabase
+            .from("orders")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            throw error;
+        }
+
+        const orders = data.map(row => row.order_data);
+
         res.json(orders);
+
     } catch (error) {
+        console.error("Supabase Order Fetch Error:", error.message);
+
         res.status(500).json({
             message: "Unable to load orders"
         });
@@ -123,25 +140,33 @@ app.post("/api/orders", async (req, res) => {
 
         });
 
-        const orders = readData(ordersFile);
-
         const newOrder = {
-            id: Date.now().toString(),
-            customer: {
-                name: customerName,
-                phone,
-                address
-            },
-            paymentMethod,
-            items: verifiedItems,
-            total: calculatedTotal,
-            status: "Order Received",
-            createdAt: new Date().toISOString()
-        };
+    id: Date.now().toString(),
+    customer: {
+        name: customerName,
+        phone,
+        address
+    },
+    paymentMethod,
+    items: verifiedItems,
+    total: calculatedTotal,
+    status: "Order Received",
+    createdAt: new Date().toISOString()
+};
 
-        // Save order first
-        orders.push(newOrder);
-        saveData(ordersFile, orders);
+// Save order to Supabase
+const { error: databaseError } = await supabase
+    .from("orders")
+    .insert({
+        id: newOrder.id,
+        order_data: newOrder
+    });
+
+if (databaseError) {
+    throw databaseError;
+}
+
+console.log("Order successfully saved to Supabase!");
 
         // Protect customer details when creating HTML
         const escapeHtml = (value) =>
