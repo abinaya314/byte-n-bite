@@ -1,0 +1,72 @@
+[
+  {
+    "id": 2,
+    "name": "Italian Cheese Pizza",
+    "category": "pizza",
+    "price": 399,
+    "description": "Authentic Italian pizza with premium cheese.",
+    "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600",
+    "rating": 4.8,
+    "badge": "POPULAR"
+  },
+  {
+    "id": 3,
+    "name": "Crispy Chicken Burger",
+    "category": "burger",
+    "price": 199,
+    "description": "Crunchy chicken with creamy special sauce.",
+    "image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600",
+    "rating": 4.7,
+    "badge": ""
+  },
+  {
+    "id": 4,
+    "name": "Chocolate Brownie",
+    "category": "dessert",
+    "price": 149,
+    "description": "Rich chocolate brownie with a soft centre.",
+    "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600",
+    "rating": 4.9,
+    "badge": ""
+  },
+  {
+    "id": 5,
+    "name": "Pepperoni Pizza",
+    "category": "pizza",
+    "price": 449,
+    "description": "Classic pizza loaded with delicious toppings.",
+    "image": "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600",
+    "rating": 4.8,
+    "badge": ""
+  },
+  {
+    "id": 6,
+    "name": "Strawberry Milkshake",
+    "category": "drink",
+    "price": 129,
+    "description": "Fresh strawberries blended into creamy milk.",
+    "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600",
+    "rating": 4.6,
+    "badge": ""
+  },
+  {
+    "id": 7,
+    "name": "Vanilla Ice Cream",
+    "category": "dessert",
+    "price": 99,
+    "description": "Premium creamy vanilla ice cream.",
+    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600",
+    "rating": 4.8,
+    "badge": ""
+  },
+  {
+    "id": 8,
+    "name": "Iced Coffee",
+    "category": "drink",
+    "price": 119,
+    "description": "Refreshing cold coffee with rich flavour.",
+    "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600",
+    "rating": 4.7,
+    "badge": ""
+  }
+]
