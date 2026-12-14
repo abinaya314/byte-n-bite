@@ -1,0 +1,1858 @@
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BYTE N BITE | Every Bite Hits Different</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+    :root {
+        --orange: #ff7043;
+        --dark: #171717;
+        --cream: #fffaf3;
+        --gray: #777;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background: var(--cream);
+        color: var(--dark);
+        overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4,h5 {
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .navbar {
+        padding: 20px 6%;
+        background: rgba(255,250,243,.94);
+        backdrop-filter: blur(20px);
+        transition: .4s;
+        z-index: 1000;
+    }
+
+    .navbar.scrolled {
+        padding: 12px 6%;
+        box-shadow: 0 5px 25px rgba(0,0,0,.07);
+    }
+
+    .navbar-brand {
+        font-family: 'Outfit', sans-serif;
+        font-size: 29px;
+        font-weight: 900;
+        color: var(--dark);
+        letter-spacing: -1.5px;
+    }
+
+    .navbar-brand span {
+        color: var(--orange);
+    }
+
+    .nav-link {
+        color: #333;
+        font-weight: 700;
+        margin: 0 13px;
+        transition: .3s;
+    }
+
+    .nav-link:hover {
+        color: var(--orange);
+    }
+
+    .nav-icons button {
+        border: none;
+        background: transparent;
+        font-size: 20px;
+        margin-left: 20px;
+        position: relative;
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -9px;
+        right: -10px;
+        background: var(--orange);
+        color: white;
+        border-radius: 50%;
+        width: 19px;
+        height: 19px;
+        font-size: 11px;
+        display: grid;
+        place-items: center;
+    }
+
+    /* HERO */
+
+    .hero {
+        min-height: 750px;
+        padding: 150px 7% 80px;
+        display: flex;
+        align-items: center;
+        background:
+        radial-gradient(circle at 85% 45%,#ffe1ce 0%,transparent 32%),
+        var(--cream);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .hero-content {
+        animation: slideUp 1s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-tag {
+        display: inline-block;
+        background: #ffe6d9;
+        color: #e85d32;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 800;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .hero h1 {
+        font-size: clamp(50px,6vw,85px);
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -4px;
+    }
+
+    .hero h1 span {
+        color: var(--orange);
+    }
+
+    .hero p {
+        color: var(--gray);
+        font-size: 17px;
+        max-width: 490px;
+        margin: 25px 0;
+        line-height: 1.8;
+    }
+
+    .primary-btn {
+        background: var(--orange);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 16px 30px;
+        font-weight: 800;
+        transition: .3s;
+    }
+
+    .primary-btn:hover {
+        background: #ed5428;
+        color: white;
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(255,112,67,.3);
+    }
+
+    /* PROFESSIONAL HERO BURGER */
+
+    .hero-image {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 480px;
+    }
+
+    .hero-glow {
+        position: absolute;
+        width: 440px;
+        height: 440px;
+        background: radial-gradient(
+            circle,
+            #ffb58f 0%,
+            #ff936b 55%,
+            rgba(255,112,67,.15) 75%,
+            transparent 100%
+        );
+        border-radius: 50%;
+        box-shadow: 0 30px 100px rgba(255,112,67,.3);
+        animation: glow 5s ease-in-out infinite alternate;
+    }
+
+
+
+    .floating-card {
+        position: absolute;
+        background: white;
+        padding: 15px 20px;
+        border-radius: 16px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.12);
+        z-index: 3;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-card.one {
+        top: 13%;
+        left: -3%;
+    }
+
+    .floating-card.two {
+        bottom: 12%;
+        right: -2%;
+        animation-delay: 1s;
+    }
+
+    .floating-card i {
+        color: #ffb800;
+    }
+
+    .floating-card small {
+        color: var(--gray);
+    }
+
+    /* SECTIONS */
+
+    .section {
+        padding: 100px 7%;
+    }
+
+    .section-heading {
+        text-align: center;
+        margin-bottom: 55px;
+    }
+
+    .section-heading h2 {
+        font-size: 43px;
+        font-weight: 900;
+    }
+
+    .section-heading p {
+        color: var(--gray);
+    }
+
+    /* CATEGORIES */
+
+    .categories {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .category {
+        background: white;
+        padding: 20px 28px;
+        border-radius: 17px;
+        border: 1px solid #f0ece5;
+        text-align: center;
+        cursor: pointer;
+        transition: .35s;
+        min-width: 115px;
+    }
+
+    .category:hover,
+    .category.active {
+        background: var(--orange);
+        color: white;
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(255,112,67,.2);
+    }
+
+    .category i {
+        font-size: 28px;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .category span {
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    /* SEARCH */
+
+    .search-box {
+        max-width: 550px;
+        margin: 0 auto 45px;
+        position: relative;
+    }
+
+    .search-box input {
+        width: 100%;
+        border: 1px solid #eee;
+        border-radius: 15px;
+        padding: 17px 55px 17px 22px;
+        outline: none;
+        background: white;
+    }
+
+    .search-box i {
+        position: absolute;
+        right: 22px;
+        top: 19px;
+        color: var(--orange);
+    }
+
+    /* FOOD CARDS */
+
+    .food-card {
+        background: white;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid #f1eee8;
+        transition: .4s;
+        height: 100%;
+        position: relative;
+    }
+
+    .food-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 45px rgba(0,0,0,.09);
+    }
+
+    .food-img {
+        height: 220px;
+        overflow: hidden;
+        position: relative;
+        background: #f4eee7;
+    }
+
+    .food-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .6s;
+    }
+
+    .food-card:hover .food-img img {
+        transform: scale(1.1);
+    }
+
+    .food-info {
+        padding: 22px;
+    }
+
+    .food-info h5 {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .food-info p {
+        font-size: 13px;
+        color: var(--gray);
+        margin-bottom: 15px;
+    }
+
+    .food-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .price {
+        font-size: 21px;
+        font-weight: 900;
+        color: var(--orange);
+    }
+
+    .add-btn {
+        background: var(--dark);
+        color: white;
+        border: none;
+        width: 43px;
+        height: 43px;
+        border-radius: 12px;
+        transition: .3s;
+    }
+
+    .add-btn:hover {
+        background: var(--orange);
+        transform: rotate(90deg);
+    }
+
+    .food-rating {
+        color: #ffb800;
+        font-size: 13px;
+    }
+
+    .food-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--orange);
+        color: white;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+        z-index: 2;
+    }
+
+    /* PROMO */
+
+    .promo {
+        background: var(--dark);
+        border-radius: 30px;
+        padding: 65px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .promo h2 {
+        font-size: 43px;
+        font-weight: 900;
+    }
+
+    .promo h2 span {
+        color: var(--orange);
+    }
+
+    .promo p {
+        color: #aaa;
+        margin: 20px 0;
+    }
+
+    .promo-image {
+        width: 100%;
+        max-height: 280px;
+        object-fit: contain;
+        animation: float 4s infinite;
+    }
+
+    /* FEATURES */
+
+    .feature-box {
+        text-align: center;
+        padding: 30px 20px;
+        transition: .3s;
+    }
+
+    .feature-box:hover {
+        transform: translateY(-10px);
+    }
+
+    .feature-icon {
+        width: 75px;
+        height: 75px;
+        background: #ffe8dc;
+        color: var(--orange);
+        border-radius: 22px;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+        margin: auto auto 20px;
+    }
+
+    .feature-box h5 {
+        font-weight: 900;
+    }
+
+    .feature-box p {
+        color: var(--gray);
+        font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    footer {
+        background: #171717;
+        color: white;
+        padding: 65px 7% 25px;
+    }
+
+    footer h4 {
+        font-weight: 900;
+    }
+
+    footer h4 span {
+        color: var(--orange);
+    }
+
+    footer p,footer a {
+        color: #999;
+        font-size: 14px;
+        text-decoration: none;
+    }
+
+    footer a:hover {
+        color: var(--orange);
+    }
+
+    .social-icons a {
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        background: #292929;
+        color: white;
+        border-radius: 12px;
+        margin-right: 8px;
+        transition: .3s;
+    }
+
+    .social-icons a:hover {
+        background: var(--orange);
+        transform: translateY(-5px);
+    }
+
+    /* CART */
+
+    .cart-panel {
+        position: fixed;
+        top: 0;
+        right: -450px;
+        width: 420px;
+        max-width: 100%;
+        height: 100vh;
+        background: white;
+        z-index: 2000;
+        padding: 25px;
+        transition: .45s cubic-bezier(.77,0,.18,1);
+        box-shadow: -10px 0 40px rgba(0,0,0,.1);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cart-panel.open {
+        right: 0;
+    }
+
+    .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .close-cart {
+        border: none;
+        background: #f4f4f4;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+    }
+
+    .cart-items {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .cart-item img {
+        width: 75px;
+        height: 75px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .cart-item h6 {
+        font-weight: 800;
+    }
+
+    .cart-item small {
+        color: var(--orange);
+        font-weight: 700;
+    }
+
+    .qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .qty-controls button {
+        border: none;
+        background: #f1f1f1;
+        width: 27px;
+        height: 27px;
+        border-radius: 7px;
+    }
+
+    .cart-footer {
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+
+    .cart-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 21px;
+        font-weight: 900;
+        margin-bottom: 20px;
+    }
+
+    .checkout-btn {
+        width: 100%;
+        background: var(--orange);
+        color: white;
+        border: none;
+        padding: 16px;
+        border-radius: 12px;
+        font-weight: 900;
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.5);
+        z-index: 1500;
+        display: none;
+    }
+
+    .overlay.show {
+        display: block;
+    }
+
+    /* TOAST */
+
+    .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #171717;
+        color: white;
+        padding: 16px 25px;
+        border-radius: 12px;
+        z-index: 3000;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: .4s;
+        pointer-events: none;
+    }
+
+    .toast-msg.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes float {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    @keyframes burgerFloat {
+        0%,100% { transform: translateY(0) rotate(-2deg); }
+        50% { transform: translateY(-18px) rotate(2deg); }
+    }
+
+    @keyframes glow {
+        from { transform: scale(.95); }
+        to { transform: scale(1.07); }
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(50px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: .8s;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:991px) {
+
+        .hero {
+            text-align: center;
+            padding-top: 130px;
+        }
+
+        .hero p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-image {
+            margin-top: 50px;
+        }
+
+        .hero-glow {
+            width: 320px;
+            height: 320px;
+        }
+
+        .hero-burger {
+            width: 95%;
+        }
+
+        .floating-card.one {
+            left: 0;
+        }
+
+        .floating-card.two {
+            right: 0;
+        }
+
+        .promo {
+            padding: 35px;
+            text-align: center;
+        }
+    }
+
+    @media(max-width:576px) {
+
+        .section {
+            padding: 70px 5%;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+        }
+
+        .hero-image {
+            min-height: 330px;
+        }
+
+        .hero-glow {
+            width: 260px;
+            height: 260px;
+        }
+
+        .promo h2 {
+            font-size: 32px;
+        }
+
+        .cart-panel {
+            width: 100%;
+        }
+
+    }
+    /* PREMIUM CIRCULAR HERO BURGER */
+
+    .hero-burger {
+        width: min(100%, 500px);
+        height: 500px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 50%;
+        position: relative;
+        z-index: 2;
+        display: block;
+
+        filter: drop-shadow(0 25px 30px rgba(0,0,0,.25));
+
+        animation: burgerFloat 5s ease-in-out infinite;
+
+        transition: transform .5s ease, filter .5s ease;
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    @media (max-width: 576px) {
+        .hero-burger {
+            width: 90%;
+            height: 350px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    }
+
+    </style>
+    </head>
+
+    <body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+
+    <div class="container-fluid">
+
+    <a class="navbar-brand" href="#home">BYTE <span>N</span> BITE.</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+    <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMenu">
+
+    <ul class="navbar-nav mx-auto">
+
+    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="#menu">Our Menu</a></li>
+    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+    </ul>
+
+    <div class="nav-icons">
+
+    <button onclick="openCart()">
+    <i class="fa-solid fa-bag-shopping"></i>
+    <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    </div>
+
+    </div>
+    </div>
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="container-fluid">
+
+            <div class="row align-items-center">
+
+                <!-- LEFT CONTENT -->
+
+                <div class="col-lg-6 hero-content">
+
+                    <div class="hero-tag">
+                        <i class="fa-solid fa-bolt"></i>
+                        BIG FLAVOURS. ZERO BORING BITES.
+                    </div>
+
+                    <h1>
+                        One Bite.<br>
+                        <span>Infinite</span> Delight.
+                    </h1>
+
+                    <p>
+                        Welcome to BYTE N BITE — where every craving gets an upgrade.
+                        Discover mouth-watering flavours, freshly prepared favourites
+                        and unforgettable bites delivered straight to your door.
+                    </p>
+
+                    <a href="#menu" class="btn primary-btn">
+                        Explore Our Menu
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+
+                    <div class="mt-5 d-flex gap-4 justify-content-lg-start justify-content-center">
+
+                        <div>
+                            <h4 class="fw-bold mb-0">15K+</h4>
+                            <small class="text-secondary">Happy Customers</small>
+                        </div>
+
+                        <div>
+                            <h4 class="fw-bold mb-0">4.9 ★</h4>
+                            <small class="text-secondary">Food Lovers Rating</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT BURGER IMAGE -->
+
+                <div class="col-lg-6 hero-image">
+
+                    <div class="hero-glow"></div>
+
+                    <img
+                        class="hero-burger"
+                        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200"
+                        alt="Premium gourmet cheeseburger"
+                        loading="eager"
+                    >
+
+                    <!-- ONLY ONE FLOATING CARD -->
+
+                    <div class="floating-card one">
+
+                        <i class="fa-solid fa-star"></i>
+                        <strong>4.9 Rating</strong>
+
+                        <br>
+
+                        <small>Loved by foodies</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CATEGORIES -->
+
+    <section class="section" id="categories">
+
+    <div class="section-heading reveal">
+
+    <h2>Find Your <span style="color:var(--orange)">Craving</span></h2>
+
+    <p>From crispy bites to sweet delights, there's something for everyone.</p>
+
+    </div>
+
+    <div class="categories reveal">
+
+    <div class="category active" data-category="all">
+    <i class="fa-solid fa-utensils"></i>
+    <span>All Food</span>
+    </div>
+
+    <div class="category" data-category="burger">
+    <i class="fa-solid fa-burger"></i>
+    <span>Burgers</span>
+    </div>
+
+    <div class="category" data-category="pizza">
+    <i class="fa-solid fa-pizza-slice"></i>
+    <span>Pizza</span>
+    </div>
+
+    <div class="category" data-category="dessert">
+    <i class="fa-solid fa-ice-cream"></i>
+    <span>Desserts</span>
+    </div>
+
+    <div class="category" data-category="drink">
+    <i class="fa-solid fa-mug-hot"></i>
+    <span>Drinks</span>
+    </div>
+
+    </div>
+
+    </section>
+
+
+    <!-- MENU -->
+
+    <section class="section pt-0" id="menu">
+
+    <div class="section-heading reveal">
+
+    <h2>Our Delicious <span style="color:var(--orange)">Menu</span></h2>
+
+    <p>Good food. Great mood. Unforgettable bites.</p>
+
+    </div>
+
+    <div class="search-box reveal">
+
+    <input type="text" id="foodSearch" placeholder="Search your favourite food...">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    </div>
+
+    <div class="container-fluid">
+
+        <div class="row g-4" id="foodContainer">
+
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-warning"></div>
+                <p class="mt-3">Loading delicious food...</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    </section>
+
+    <!-- PROMO -->
+
+    <section class="section pt-0">
+
+    <div class="promo reveal">
+
+    <div class="row align-items-center">
+
+    <div class="col-lg-7">
+
+    <span class="text-warning fw-bold">A LITTLE EXTRA HAPPINESS</span>
+
+    <h2>Your Cravings Deserve <span>20% OFF!</span></h2>
+
+    <p>
+    More flavour, more fun, more reasons to take another bite.
+    Enjoy a special discount on your first BYTE N BITE order.
+    </p>
+
+    <a href="#menu" class="btn primary-btn">
+    Grab Your Bite <i class="fa-solid fa-arrow-right ms-2"></i>
+    </a>
+
+    </div>
+
+    <div class="col-lg-5 text-center">
+
+    <img class="promo-image" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700" alt="Delicious burger">
+
+    </div>
+
+    </div>
+    </div>
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="section pt-0" id="about">
+
+    <div class="section-heading reveal">
+
+    <h2>The BYTE N BITE <span style="color:var(--orange)">Difference</span></h2>
+
+    <p>We don't just deliver food. We deliver happiness in every bite.</p>
+
+    </div>
+
+    <div class="row g-4">
+
+    <div class="col-md-4 reveal">
+    <div class="feature-box">
+    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+    <h5>Lightning Fast</h5>
+    <p>Your favourite bites, delivered fresh and fast to your doorstep.</p>
+    </div>
+    </div>
+
+    <div class="col-md-4 reveal">
+    <div class="feature-box">
+    <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+    <h5>Fresh & Delicious</h5>
+    <p>Quality ingredients and unforgettable flavours in every dish.</p>
+    </div>
+    </div>
+
+    <div class="col-md-4 reveal">
+    <div class="feature-box">
+    <div class="feature-icon"><i class="fa-solid fa-heart"></i></div>
+    <h5>Made With Love</h5>
+    <p>Every order is prepared with care and served with happiness.</p>
+    </div>
+    </div>
+
+    </div>
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer id="contact">
+
+    <div class="row g-5">
+
+    <div class="col-lg-4">
+
+    <h4>BYTE <span>N</span> BITE.</h4>
+
+    <p class="mt-3">
+    Big flavours. Bold cravings. Better bites.
+    Your favourite food destination, delivered to your doorstep.
+    </p>
+
+    <div class="social-icons mt-4">
+    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+
+    </div>
+
+    <div class="col-lg-2 col-6">
+
+    <h5>Explore</h5>
+
+    <p class="mt-3"><a href="#home">Home</a></p>
+    <p><a href="#menu">Our Menu</a></p>
+    <p><a href="#about">About Us</a></p>
+    <p><a href="#contact">Contact</a></p>
+
+    </div>
+
+    <div class="col-lg-3 col-6">
+
+    <h5>Contact Us</h5>
+
+    <p class="mt-3"><i class="fa-solid fa-envelope me-2"></i> hello@bytenbite.com</p>
+    <p><i class="fa-solid fa-phone me-2"></i> +91 98765 43210</p>
+    <p><i class="fa-solid fa-location-dot me-2"></i> Chennai, India</p>
+
+    </div>
+
+    <div class="col-lg-3">
+
+    <h5>Opening Hours</h5>
+
+    <p class="mt-3">Monday - Friday</p>
+    <p>10:00 AM - 11:00 PM</p>
+    <p>Saturday - Sunday</p>
+    <p>10:00 AM - 12:00 AM</p>
+
+    </div>
+
+    </div>
+
+    <hr class="border-secondary mt-5">
+
+    <div class="text-center">
+    <p class="mb-0">© 2026 BYTE N BITE. All Rights Reserved.</p>
+    </div>
+
+    </footer>
+
+
+    <!-- CART -->
+
+    <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+    <div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+
+    <h4 class="fw-bold">Your Cart 🛒</h4>
+
+    <button class="close-cart" onclick="closeCart()">
+    <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+
+    <div class="cart-total">
+    <span>Total</span>
+    <span id="cartTotal">₹0</span>
+    </div>
+
+    <button class="checkout-btn" onclick="checkout()">
+    Proceed to Checkout <i class="fa-solid fa-arrow-right ms-2"></i>
+    </button>
+
+    </div>
+    </div>
+
+
+    <!-- CHECKOUT -->
+
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content border-0 rounded-4">
+
+    <div class="modal-header border-0">
+    <h4 class="fw-bold">Complete Your Order</h4>
+    <button class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+
+    <form id="checkoutForm">
+
+    <div class="mb-3">
+    <label class="form-label">Full Name</label>
+    <input type="text" class="form-control p-3" required placeholder="Enter your name">
+    </div>
+
+    <div class="mb-3">
+    <label class="form-label">Phone Number</label>
+    <input type="tel" class="form-control p-3" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+    </div>
+
+    <div class="mb-3">
+    <label class="form-label">Delivery Address</label>
+    <textarea class="form-control p-3" required rows="3" placeholder="Enter your address"></textarea>
+    </div>
+
+    <div class="mb-3">
+    <label class="form-label">Payment Method</label>
+    <select class="form-select p-3" required>
+    <option value="">Select Payment Method</option>
+    <option>Cash on Delivery</option>
+    <option>UPI (Demo)</option>
+    </select>
+    </div>
+
+    <button type="submit" class="checkout-btn">Place Order</button>
+
+    </form>
+    </div>
+    </div>
+    </div>
+    </div>
+<!-- ORDER SUCCESS MODAL -->
+
+<div class="modal fade" id="orderSuccessModal" tabindex="-1"
+     data-bs-backdrop="static" data-bs-keyboard="false">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 rounded-4 text-center p-4">
+
+            <div class="mb-3">
+
+                <div style="
+                    width:90px;
+                    height:90px;
+                    background:#e8f9ef;
+                    color:#20a45b;
+                    border-radius:50%;
+                    display:grid;
+                    place-items:center;
+                    font-size:45px;
+                    margin:auto;
+                ">
+
+                    <i class="fa-solid fa-check"></i>
+
+                </div>
+
+            </div>
+
+            <h2 class="fw-bold">Order Placed!</h2>
+
+            <p class="text-secondary">
+                Your delicious food is on its way to happiness!
+            </p>
+
+            <div class="bg-light rounded-4 p-3 text-start my-3">
+
+                <p class="mb-2">
+                    <strong>Order ID:</strong>
+                    <span id="successOrderId"></span>
+                </p>
+
+                <p class="mb-2">
+                    <strong>Total Amount:</strong>
+                    <span id="successOrderTotal"></span>
+                </p>
+
+                <p class="mb-0">
+                    <strong>Payment:</strong>
+                    <span id="successPaymentMethod"></span>
+                </p>
+
+            </div>
+
+            <h5 class="fw-bold text-success mb-3">
+                Thank you for choosing BYTE N BITE!
+            </h5>
+
+            <button class="primary-btn w-100"
+                    data-bs-dismiss="modal"
+                    onclick="continueShopping()">
+
+                Continue Shopping
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- TOAST -->
+
+    <div class="toast-msg" id="toastMsg">
+    <i class="fa-solid fa-circle-check text-success me-2"></i>
+    <span id="toastText">Added to cart!</span>
+    </div>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+    /* BACKEND CONNECTION */
+
+    const API_URL = "http://localhost:5000/api";
+
+    let foods = [];
+
+    let activeCategory = "all";
+
+
+    /* LOAD FOOD PRODUCTS */
+
+    async function loadFoods() {
+
+        const container = $("#foodContainer");
+
+        try {
+
+            const response = await fetch(`${API_URL}/products`);
+
+            if (!response.ok) {
+                throw new Error("Unable to fetch products");
+            }
+            
+
+            foods = await response.json();
+
+            renderFoods();
+
+        } catch (error) {
+
+            console.error("Food API Error:", error);
+
+            container.html(`
+                <div class="col-12 text-center py-5">
+                    <h5>Unable to load food products.</h5>
+                    <p>Please check your backend server.</p>
+                    <button class="primary-btn" onclick="loadFoods()">
+                        Try Again
+                    </button>
+                </div>
+            `);
+
+        }
+
+    }
+
+
+    /* DISPLAY FOOD PRODUCTS */
+
+    function renderFoods() {
+
+        const container = $("#foodContainer");
+
+        const search = $("#foodSearch").val().toLowerCase();
+
+        const filteredFoods = foods.filter(food => {
+
+            const matchesCategory =
+                activeCategory === "all" ||
+                food.category === activeCategory;
+
+            const matchesSearch =
+                food.name.toLowerCase().includes(search);
+
+            return matchesCategory && matchesSearch;
+
+        });
+
+        if (filteredFoods.length === 0) {
+
+            container.html(`
+                <div class="col-12 text-center py-5">
+                    <h4>No food items found.</h4>
+                </div>
+            `);
+
+            return;
+
+        }
+
+        let html = "";
+
+        filteredFoods.forEach(food => {
+
+            html += `
+                <div class="col-lg-3 col-md-6 food-product">
+
+                    <div class="food-card">
+
+                        <div class="food-img">
+
+                            ${food.badge ? `
+                                <span class="food-badge">${food.badge}</span>
+                            ` : ""}
+
+                            <img src="${food.image}"
+                                alt="${food.name}"
+                                loading="lazy">
+
+                        </div>
+
+                        <div class="food-info">
+
+                            <div class="food-rating">
+                                ★★★★★
+                                <span class="text-muted">${food.rating || 4.8}</span>
+                            </div>
+
+                            <h5>${food.name}</h5>
+
+                            <p>${food.description || ""}</p>
+
+                            <div class="food-bottom">
+
+                                <span class="price">₹${food.price}</span>
+
+                                <button class="add-btn"
+                                        type="button"
+                                        onclick="addToCart(${food.id})">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+
+        });
+
+        container.html(html);
+
+    }
+
+
+    /* CART */
+
+    let cart = [];
+
+
+    /* ADD TO CART - FIXED */
+
+    function addToCart(id) {
+
+    const food = foods.find(item => item.id === Number(id));
+
+    if (!food) {
+    showToast("Food item not found!");
+    return;
+    }
+
+    const existing = cart.find(item => item.id === food.id);
+
+    if (existing) {
+    existing.quantity++;
+    } else {
+    cart.push({
+    ...food,
+    quantity:1
+    });
+    }
+
+    updateCart();
+
+    showToast(food.name + " added to your cart!");
+
+    }
+
+
+    /* UPDATE CART */
+
+    function updateCart() {
+
+    let html = "";
+    let total = 0;
+    let count = 0;
+
+    if(cart.length === 0) {
+
+    html = `
+    <div class="text-center text-secondary mt-5">
+    <i class="fa-solid fa-basket-shopping fs-1 mb-3"></i>
+    <p>Your cart is empty.</p>
+    </div>
+    `;
+
+    }
+
+    cart.forEach(item => {
+
+    total += item.price * item.quantity;
+    count += item.quantity;
+
+    html += `
+
+    <div class="cart-item">
+
+    <img src="${item.image}" alt="${item.name}">
+
+    <div class="flex-grow-1">
+
+    <h6>${item.name}</h6>
+
+    <small>₹${item.price}</small>
+
+    <div class="qty-controls">
+
+    <button onclick="changeQty(${item.id},-1)">−</button>
+
+    <span>${item.quantity}</span>
+
+    <button onclick="changeQty(${item.id},1)">+</button>
+
+    </div>
+
+    </div>
+
+    <button class="btn btn-sm text-danger" onclick="removeItem(${item.id})">
+    <i class="fa-solid fa-trash"></i>
+    </button>
+
+    </div>
+
+    `;
+
+    });
+
+    $("#cartItems").html(html);
+    $("#cartTotal").text("₹" + total);
+    $("#cartCount").text(count);
+
+    }
+
+
+    /* QUANTITY */
+
+    function changeQty(id,amount) {
+
+    const item = cart.find(item => item.id === Number(id));
+
+    if(!item) return;
+
+    item.quantity += amount;
+
+    if(item.quantity <= 0) {
+    cart = cart.filter(item => item.id !== Number(id));
+    }
+
+    updateCart();
+
+    }
+
+
+    /* REMOVE ITEM */
+
+    function removeItem(id) {
+
+    cart = cart.filter(item => item.id !== Number(id));
+
+    updateCart();
+
+    showToast("Item removed from cart");
+
+    }
+
+
+    /* CART OPEN */
+
+    function openCart() {
+
+    $("#cartPanel").addClass("open");
+    $("#overlay").addClass("show");
+    $("body").css("overflow","hidden");
+
+    }
+
+
+    /* CART CLOSE */
+
+    function closeCart() {
+
+    $("#cartPanel").removeClass("open");
+    $("#overlay").removeClass("show");
+    $("body").css("overflow","");
+
+    }
+
+
+    /* TOAST */
+
+    let toastTimer;
+
+    function showToast(message) {
+
+    $("#toastText").text(message);
+
+    $("#toastMsg").addClass("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+    $("#toastMsg").removeClass("show");
+    },2500);
+
+    }
+
+
+    /* CATEGORY FILTER */
+
+    $(".category").on("click", function() {
+
+        $(".category").removeClass("active");
+
+        $(this).addClass("active");
+
+        activeCategory = $(this).data("category");
+
+        $("#foodSearch").val("");
+
+        renderFoods();
+
+    });
+
+
+
+
+    /* SEARCH */
+
+    $("#foodSearch").on("input", function() {
+
+        renderFoods();
+
+    });
+
+
+    /* CHECKOUT */
+
+    function checkout() {
+
+    if(cart.length === 0) {
+    showToast("Your cart is empty!");
+    return;
+    }
+
+    closeCart();
+
+    const modal = new bootstrap.Modal(
+    document.getElementById("checkoutModal")
+    );
+
+    modal.show();
+
+    }
+
+
+    /* PLACE ORDER - CONNECT TO BACKEND */
+    function continueShopping() {
+    document.getElementById("menu").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+$("#checkoutForm").on("submit", async function(e) {
+console.log("CHECKOUT SUBMIT HANDLER FIRED");
+
+e.preventDefault();
+
+console.log("DEFAULT PREVENTED:", e.isDefaultPrevented());
+    
+
+    if (cart.length === 0) {
+        showToast("Your cart is empty!");
+        return;
+    }
+
+    const form = this;
+
+    const orderData = {
+        customerName: form.querySelector('input[type="text"]').value.trim(),
+        phone: form.querySelector('input[type="tel"]').value.trim(),
+        address: form.querySelector("textarea").value.trim(),
+        paymentMethod: form.querySelector("select").value,
+
+        items: cart.map(item => ({
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity
+        })),
+
+        total: cart.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+        )
+    };
+
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Placing Order...";
+
+    try {
+
+        const response = await fetch(`${API_URL}/orders`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Order submission failed");
+        }
+
+        // Display order details
+        document.getElementById("successOrderId").textContent =
+            result.order.id;
+
+        document.getElementById("successOrderTotal").textContent =
+            "₹" + result.order.total;
+
+        document.getElementById("successPaymentMethod").textContent =
+            result.order.paymentMethod;
+
+        // Clear cart
+        cart = [];
+        updateCart();
+        form.reset();
+
+        // Close checkout modal
+        const checkoutElement =
+            document.getElementById("checkoutModal");
+
+        const successElement =
+            document.getElementById("orderSuccessModal");
+
+        const checkoutModal =
+    bootstrap.Modal.getOrCreateInstance(checkoutElement);
+
+const successModal =
+    bootstrap.Modal.getOrCreateInstance(successElement);
+
+console.log("1. Order saved successfully");
+
+checkoutModal.hide();
+
+console.log("2. Checkout modal hide requested");
+
+setTimeout(() => {
+    console.log("3. Attempting to show success modal");
+
+    successModal.show();
+
+    console.log("4. Success modal show requested");
+}, 500);
+
+    } catch (error) {
+
+        console.error("Order Error:", error);
+
+        showToast(error.message || "Unable to place order!");
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Place Order";
+
+    }
+
+});
+    /* NAVBAR */
+
+    $(window).on("scroll",function() {
+
+    if($(this).scrollTop() > 50) {
+    $(".navbar").addClass("scrolled");
+    } else {
+    $(".navbar").removeClass("scrolled");
+    }
+
+    revealElements();
+
+    });
+
+
+    /* SCROLL REVEAL */
+
+    function revealElements() {
+
+    $(".reveal").each(function() {
+
+    const position = this.getBoundingClientRect().top;
+
+    if(position < window.innerHeight - 80) {
+    $(this).addClass("visible");
+    }
+
+    });
+
+    }
+
+
+    /* CLOSE MOBILE MENU ON CLICK */
+
+    $(".nav-link").on("click",function() {
+
+    $(".navbar-collapse").collapse("hide");
+
+    });
+
+
+    /* FOOD IMAGE FALLBACK - NEVER REPLACE FOOD WITH TEXT */
+
+    const foodImageFallbacks = {
+        "Classic Cheeseburger": "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=800",
+        "Premium BYTE N BITE cheeseburger": "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=1000",
+        "Italian Pizza": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800",
+        "Chicken Burger": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800",
+        "Chocolate Brownie": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800",
+        "Pepperoni Pizza": "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=800",
+        "Milkshake": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800",
+        "Ice Cream": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800",
+        "Iced Coffee": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800",
+        "Delicious burger": "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=800"
+    };
+
+
+
+
+    /* INITIALIZE */
+
+    $(document).ready(async function() {
+
+        updateCart();
+
+        revealElements();
+
+        await loadFoods();
+
+        renderFoods();
+
+    });
+
+    </script>
+
+    </body>
+    </html>
