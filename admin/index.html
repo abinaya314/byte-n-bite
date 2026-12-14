@@ -198,7 +198,7 @@
                 return;
             }
 
-            const response = await fetch("http://localhost:5000/api/orders", {
+            const response = await fetch("https://byte-n-bite.abinaya-it25.workers.dev/api/orders", {
                 headers: {
                     Authorization: `Bearer ${data.session.access_token}`
                 }
