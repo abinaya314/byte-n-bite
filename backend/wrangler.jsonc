@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "byte-n-bite-backend",
+  "name": "byte-n-bite",
   "main": "worker.mjs",
   "compatibility_date": "2026-12-14",
   "compatibility_flags": [
