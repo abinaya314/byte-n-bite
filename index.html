@@ -402,6 +402,38 @@
         font-weight: 800;
         z-index: 2;
     }
+    /* OUT OF STOCK BADGE */
+
+.out-of-stock-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #252525;
+    color: white;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    z-index: 3;
+}
+
+.food-card.out-of-stock .food-img img {
+    filter: grayscale(65%);
+}
+
+.food-card.out-of-stock .add-btn {
+    background: #d5d5d5;
+    color: #777;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.8;
+}
+
+.food-card.out-of-stock .add-btn:hover {
+    background: #d5d5d5;
+    transform: none;
+}
 
     /* PROMO */
 
@@ -626,7 +658,85 @@
     .overlay.show {
         display: block;
     }
+/* PREMIUM ORDER SUCCESS MODAL */
 
+#orderSuccessModal .modal-content {
+    background: #fffaf3;
+    box-shadow: 0 25px 80px rgba(0,0,0,.18);
+    overflow: hidden;
+    animation: successEntrance .6s ease;
+}
+
+.success-icon {
+    width: 100px;
+    height: 100px;
+    background: #e8f9ef;
+    color: #20a45b;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    margin: auto;
+    box-shadow: 0 0 0 12px rgba(32,164,91,.08);
+    animation: successPop .7s cubic-bezier(.17,.67,.35,1.4);
+}
+
+.success-icon i {
+    animation: checkDraw .5s ease .3s both;
+}
+
+.success-order-details {
+    background: white;
+    border: 1px solid #f0e9df;
+    border-radius: 18px;
+    padding: 22px;
+    text-align: left;
+}
+
+.success-label {
+    color: #888;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.success-value {
+    color: #171717;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+@keyframes successEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes successPop {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes checkDraw {
+    from {
+        opacity: 0;
+        transform: scale(.3) rotate(-30deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
     /* TOAST */
 
     .toast-msg {
@@ -810,6 +920,11 @@
     <li class="nav-item"><a class="nav-link" href="#menu">Our Menu</a></li>
     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+    <li class="nav-item">
+    <a class="nav-link" href="#" onclick="openTrackOrder(); return false;">
+        <i class="fa-solid fa-location-dot me-1"></i> Track Order
+    </a>
+</li>
 
     </ul>
 
@@ -1186,37 +1301,54 @@
     <form id="checkoutForm">
 
     <div class="mb-3">
-    <label class="form-label">Full Name</label>
-    <input type="text" class="form-control p-3" required placeholder="Enter your name">
+        <label class="form-label">Full Name</label>
+        <input type="text"
+               id="checkoutName"
+               class="form-control p-3"
+               required
+               placeholder="Enter your name">
     </div>
 
     <div class="mb-3">
-    <label class="form-label">Phone Number</label>
-    <input type="tel" class="form-control p-3" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+        <label class="form-label">Phone Number</label>
+        <input type="tel"
+               id="checkoutPhone"
+               class="form-control p-3"
+               required
+               pattern="[0-9]{10}"
+               placeholder="10-digit mobile number">
     </div>
 
     <div class="mb-3">
-    <label class="form-label">Delivery Address</label>
-    <textarea class="form-control p-3" required rows="3" placeholder="Enter your address"></textarea>
+        <label class="form-label">Delivery Address</label>
+        <textarea id="checkoutAddress"
+                  class="form-control p-3"
+                  required
+                  rows="3"
+                  placeholder="Enter your address"></textarea>
     </div>
 
     <div class="mb-3">
-    <label class="form-label">Payment Method</label>
-    <select class="form-select p-3" required>
-    <option value="">Select Payment Method</option>
-    <option>Cash on Delivery</option>
-    <option>UPI (Demo)</option>
-    </select>
+        <label class="form-label">Payment Method</label>
+        <select id="checkoutPaymentMethod"
+                class="form-select p-3"
+                required>
+            <option value="">Select Payment Method</option>
+            <option>Cash on Delivery</option>
+            <option>UPI (Demo)</option>
+        </select>
     </div>
 
-    <button type="submit" class="checkout-btn">Place Order</button>
+    <button type="submit" class="checkout-btn">
+        Place Order
+    </button>
 
-    </form>
+</form>
     </div>
     </div>
     </div>
     </div>
-<!-- ORDER SUCCESS MODAL -->
+<!-- PREMIUM ORDER SUCCESS MODAL -->
 
 <div class="modal fade" id="orderSuccessModal" tabindex="-1"
      data-bs-backdrop="static" data-bs-keyboard="false">
@@ -1225,54 +1357,54 @@
 
         <div class="modal-content border-0 rounded-4 text-center p-4">
 
-            <div class="mb-3">
+            <div class="success-icon mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
 
-                <div style="
-                    width:90px;
-                    height:90px;
-                    background:#e8f9ef;
-                    color:#20a45b;
-                    border-radius:50%;
-                    display:grid;
-                    place-items:center;
-                    font-size:45px;
-                    margin:auto;
-                ">
+            <span class="badge rounded-pill px-3 py-2 mb-3"
+                  style="background:#e8f9ef;color:#20a45b;">
+                ORDER CONFIRMED
+            </span>
 
-                    <i class="fa-solid fa-check"></i>
+            <h2 class="fw-bold mb-2">Order Placed!</h2>
 
+            <p class="text-secondary mb-4">
+                Your delicious cravings are officially on their way!
+            </p>
+
+            <div class="success-order-details mb-4">
+
+                <div class="mb-3">
+                    <div class="success-label">Order ID</div>
+                    <div class="success-value" id="successOrderId"></div>
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <div class="success-label">Total Amount</div>
+                        <div class="success-value fs-4" id="successOrderTotal"></div>
+                    </div>
+
+                    <i class="fa-solid fa-receipt fs-2"
+                       style="color:var(--orange)"></i>
+                </div>
+
+                <div>
+                    <div class="success-label">Payment Method</div>
+                    <div class="success-value" id="successPaymentMethod"></div>
                 </div>
 
             </div>
 
-            <h2 class="fw-bold">Order Placed!</h2>
-
-            <p class="text-secondary">
-                Your delicious food is on its way to happiness!
-            </p>
-
-            <div class="bg-light rounded-4 p-3 text-start my-3">
-
-                <p class="mb-2">
-                    <strong>Order ID:</strong>
-                    <span id="successOrderId"></span>
-                </p>
-
-                <p class="mb-2">
-                    <strong>Total Amount:</strong>
-                    <span id="successOrderTotal"></span>
-                </p>
-
-                <p class="mb-0">
-                    <strong>Payment:</strong>
-                    <span id="successPaymentMethod"></span>
-                </p>
-
-            </div>
-
-            <h5 class="fw-bold text-success mb-3">
+            <h5 class="fw-bold mb-2">
                 Thank you for choosing BYTE N BITE!
             </h5>
+
+            <p class="text-secondary small mb-4">
+                Sit back, relax and get ready for an unforgettable bite.
+            </p>
 
             <button class="primary-btn w-100"
                     data-bs-dismiss="modal"
@@ -1288,7 +1420,66 @@
     </div>
 
 </div>
+<!-- TRACK ORDER MODAL -->
 
+<div class="modal fade" id="trackOrderModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 rounded-4">
+
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">
+                    <i class="fa-solid fa-location-dot me-2"></i>
+                    Track Your Order
+                </h5>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <p class="text-secondary">
+                    Enter your Order ID and registered phone number.
+                </p>
+
+                <form id="trackOrderForm">
+
+                    <div class="mb-3">
+                        <label class="form-label">Order ID</label>
+                        <input type="text"
+                               id="trackOrderId"
+                               class="form-control p-3"
+                               placeholder="Enter your Order ID"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel"
+                               id="trackPhone"
+                               class="form-control p-3"
+                               placeholder="Registered phone number"
+                               required>
+                    </div>
+
+                    <button type="submit" class="checkout-btn">
+                        Track My Order
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </button>
+
+                </form>
+
+                <div id="trackingResult" class="mt-4"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
     <!-- TOAST -->
 
     <div class="toast-msg" id="toastMsg">
@@ -1349,7 +1540,33 @@
 
     }
 
+/* AUTOMATIC PRODUCT AVAILABILITY REFRESH */
 
+async function refreshProductAvailability() {
+
+    try {
+
+        const response = await fetch(`${API_URL}/products`);
+
+        if (!response.ok) {
+            throw new Error("Unable to refresh products.");
+        }
+
+        foods = await response.json();
+
+        // Update product cards
+        renderFoods();
+
+        // Update cart availability
+        updateCart();
+
+    } catch (error) {
+
+        console.error("Product availability refresh error:", error);
+
+    }
+
+}
     /* DISPLAY FOOD PRODUCTS */
 
     function renderFoods() {
@@ -1390,13 +1607,16 @@
             html += `
                 <div class="col-lg-3 col-md-6 food-product">
 
-                    <div class="food-card">
+                    <div class="food-card ${food.available === false ? "out-of-stock" : ""}">
 
                         <div class="food-img">
 
                             ${food.badge ? `
                                 <span class="food-badge">${food.badge}</span>
                             ` : ""}
+                            ${food.available === false ? `
+    <span class="out-of-stock-badge">OUT OF STOCK</span>
+` : ""}
 
                             <img src="${food.image}"
                                 alt="${food.name}"
@@ -1420,10 +1640,12 @@
                                 <span class="price">₹${food.price}</span>
 
                                 <button class="add-btn"
-                                        type="button"
-                                        onclick="addToCart(${food.id})">
-                                    <i class="fa-solid fa-plus"></i>
-                                </button>
+        type="button"
+        ${food.available === false ? "disabled" : ""}
+        title="${food.available === false ? "Currently out of stock" : "Add to cart"}"
+        onclick="addToCart(${food.id})">
+    <i class="fa-solid ${food.available === false ? "fa-ban" : "fa-plus"}"></i>
+</button>
 
                             </div>
 
@@ -1456,6 +1678,10 @@
     showToast("Food item not found!");
     return;
     }
+    if (food.available === false) {
+    showToast(food.name + " is currently out of stock!");
+    return;
+}
 
     const existing = cart.find(item => item.id === food.id);
 
@@ -1475,69 +1701,117 @@
     }
 
 
-    /* UPDATE CART */
 
-    function updateCart() {
+/* UPDATE CART */
+
+function updateCart() {
 
     let html = "";
     let total = 0;
     let count = 0;
+    let hasUnavailableItems = false;
 
-    if(cart.length === 0) {
+    if (cart.length === 0) {
 
-    html = `
-    <div class="text-center text-secondary mt-5">
-    <i class="fa-solid fa-basket-shopping fs-1 mb-3"></i>
-    <p>Your cart is empty.</p>
-    </div>
-    `;
+        html = `
+        <div class="text-center text-secondary mt-5">
+            <i class="fa-solid fa-basket-shopping fs-1 mb-3"></i>
+            <p>Your cart is empty.</p>
+        </div>
+        `;
 
     }
 
     cart.forEach(item => {
 
-    total += item.price * item.quantity;
-    count += item.quantity;
+        const latestFood = foods.find(
+            food => Number(food.id) === Number(item.id)
+        );
 
-    html += `
+        const unavailable =
+            !latestFood || latestFood.available === false;
 
-    <div class="cart-item">
+        if (unavailable) {
+            hasUnavailableItems = true;
+        }
 
-    <img src="${item.image}" alt="${item.name}">
+        total += item.price * item.quantity;
+        count += item.quantity;
 
-    <div class="flex-grow-1">
+        html += `
 
-    <h6>${item.name}</h6>
+        <div class="cart-item">
 
-    <small>₹${item.price}</small>
+            <img src="${item.image}" alt="${item.name}">
 
-    <div class="qty-controls">
+            <div class="flex-grow-1">
 
-    <button onclick="changeQty(${item.id},-1)">−</button>
+                <h6>${item.name}</h6>
 
-    <span>${item.quantity}</span>
+                <small>₹${item.price}</small>
 
-    <button onclick="changeQty(${item.id},1)">+</button>
+                ${unavailable ? `
+                    <div class="mt-2">
+                        <span class="badge bg-danger">
+                            UNAVAILABLE
+                        </span>
+                    </div>
 
-    </div>
+                    <button
+                        class="btn btn-sm btn-outline-danger mt-2"
+                        onclick="removeItem(${item.id})">
+                        <i class="fa-solid fa-trash me-1"></i>
+                        Remove Item
+                    </button>
 
-    </div>
+                ` : `
 
-    <button class="btn btn-sm text-danger" onclick="removeItem(${item.id})">
-    <i class="fa-solid fa-trash"></i>
-    </button>
+                    <div class="qty-controls">
 
-    </div>
+                        <button onclick="changeQty(${item.id},-1)">−</button>
 
-    `;
+                        <span>${item.quantity}</span>
+
+                        <button onclick="changeQty(${item.id},1)">+</button>
+
+                    </div>
+
+                    <button
+                        class="btn btn-sm text-danger mt-2"
+                        onclick="removeItem(${item.id})">
+                        <i class="fa-solid fa-trash"></i>
+                        Remove
+                    </button>
+
+                `}
+
+            </div>
+
+        </div>
+
+        `;
 
     });
 
     $("#cartItems").html(html);
+
     $("#cartTotal").text("₹" + total);
+
     $("#cartCount").text(count);
 
+    if (hasUnavailableItems) {
+
+        $(".checkout-btn").prop("disabled", true)
+            .text("Remove Unavailable Items");
+
+    } else {
+
+        $(".checkout-btn").prop("disabled", false)
+            .html('Proceed to Checkout <i class="fa-solid fa-arrow-right ms-2"></i>');
+
     }
+
+}
 
 
     /* QUANTITY */
@@ -1572,15 +1846,53 @@
     }
 
 
-    /* CART OPEN */
+  let cartAvailabilityTimer = null;  
+/* CART OPEN - REFRESH PRODUCT AVAILABILITY */
 
-    function openCart() {
+/* CART OPEN - AUTOMATIC AVAILABILITY CHECK */
+
+async function refreshCartAvailability() {
+
+    try {
+
+        const response = await fetch(`${API_URL}/products`);
+
+        if (!response.ok) {
+            throw new Error("Unable to refresh product availability.");
+        }
+
+        foods = await response.json();
+
+        updateCart();
+
+    } catch (error) {
+
+        console.error("Cart availability error:", error);
+
+    }
+
+}
+
+async function openCart() {
 
     $("#cartPanel").addClass("open");
     $("#overlay").addClass("show");
-    $("body").css("overflow","hidden");
+    $("body").css("overflow", "hidden");
 
-    }
+    // Check availability immediately
+    await refreshCartAvailability();
+
+    // Check again every 10 seconds
+    clearInterval(cartAvailabilityTimer);
+
+    cartAvailabilityTimer = setInterval(() => {
+
+        refreshCartAvailability();
+
+    }, 10000);
+
+}
+
 
 
     /* CART CLOSE */
@@ -1660,52 +1972,25 @@
 
     }
 
+/* PLACE ORDER - CONNECT TO BACKEND */
 
-    /* PLACE ORDER - CONNECT TO BACKEND */
-    function continueShopping() {
-    document.getElementById("menu").scrollIntoView({
-        behavior: "smooth"
-    });
-}
+$("#checkoutForm").on("submit", async function (e) {
 
-$("#checkoutForm").on("submit", async function(e) {
-console.log("CHECKOUT SUBMIT HANDLER FIRED");
+    e.preventDefault();
 
-e.preventDefault();
+    const submitButton = $(this).find('button[type="submit"]');
 
-console.log("DEFAULT PREVENTED:", e.isDefaultPrevented());
-    
+    const customerName = $("#checkoutName").val().trim();
+    const phone = $("#checkoutPhone").val().trim();
+    const address = $("#checkoutAddress").val().trim();
+    const paymentMethod = $("#checkoutPaymentMethod").val();
 
-    if (cart.length === 0) {
-        showToast("Your cart is empty!");
-        return;
-    }
+    const items = cart.map(item => ({
+        id: item.id,
+        quantity: item.quantity
+    }));
 
-    const form = this;
-
-    const orderData = {
-        customerName: form.querySelector('input[type="text"]').value.trim(),
-        phone: form.querySelector('input[type="tel"]').value.trim(),
-        address: form.querySelector("textarea").value.trim(),
-        paymentMethod: form.querySelector("select").value,
-
-        items: cart.map(item => ({
-            id: item.id,
-            name: item.name,
-            price: item.price,
-            quantity: item.quantity
-        })),
-
-        total: cart.reduce(
-            (sum, item) => sum + item.price * item.quantity,
-            0
-        )
-    };
-
-    const submitButton = form.querySelector('button[type="submit"]');
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Placing Order...";
+    submitButton.prop("disabled", true).text("Placing Order...");
 
     try {
 
@@ -1714,67 +1999,125 @@ console.log("DEFAULT PREVENTED:", e.isDefaultPrevented());
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(orderData)
+            body: JSON.stringify({
+                customerName,
+                phone,
+                address,
+                paymentMethod,
+                items
+            })
         });
 
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(result.message || "Order submission failed");
+            throw new Error(result.message || "Unable to place order.");
         }
 
+        const savedOrder = result.order || result.data || result;
+
         // Display order details
-        document.getElementById("successOrderId").textContent =
-            result.order.id;
+        $("#successOrderId").text(savedOrder.id || "");
+        $("#successOrderTotal").text("₹" + (savedOrder.total ?? ""));
+        $("#successPaymentMethod").text(paymentMethod);
 
-        document.getElementById("successOrderTotal").textContent =
-            "₹" + result.order.total;
-
-        document.getElementById("successPaymentMethod").textContent =
-            result.order.paymentMethod;
-
-        // Clear cart
+        // Clear cart after successful order
         cart = [];
         updateCart();
-        form.reset();
 
-        // Close checkout modal
-        const checkoutElement =
-            document.getElementById("checkoutModal");
+        // Reset checkout form
+        document.getElementById("checkoutForm").reset();
 
-        const successElement =
-            document.getElementById("orderSuccessModal");
+        // Close checkout modal and open success modal
+        const checkoutModal = bootstrap.Modal.getInstance(
+            document.getElementById("checkoutModal")
+        );
 
-        const checkoutModal =
-    bootstrap.Modal.getOrCreateInstance(checkoutElement);
+        document.getElementById("checkoutModal").addEventListener(
+            "hidden.bs.modal",
+            function () {
+                const successModal = new bootstrap.Modal(
+                    document.getElementById("orderSuccessModal")
+                );
 
-const successModal =
-    bootstrap.Modal.getOrCreateInstance(successElement);
+                successModal.show();
+            },
+            { once: true }
+        );
 
-console.log("1. Order saved successfully");
-
-checkoutModal.hide();
-
-console.log("2. Checkout modal hide requested");
-
-setTimeout(() => {
-    console.log("3. Attempting to show success modal");
-
-    successModal.show();
-
-    console.log("4. Success modal show requested");
-}, 500);
+        checkoutModal.hide();
 
     } catch (error) {
 
-        console.error("Order Error:", error);
+        console.error("Order Placement Error:", error);
 
-        showToast(error.message || "Unable to place order!");
+        showToast(error.message);
 
     } finally {
 
-        submitButton.disabled = false;
-        submitButton.textContent = "Place Order";
+        submitButton.prop("disabled", false).text("Place Order");
+
+    }
+
+});
+    /* PLACE ORDER - CONNECT TO BACKEND */
+    function continueShopping() {
+    document.getElementById("menu").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+function openTrackOrder() {
+
+    document.getElementById("trackingResult").innerHTML = "";
+
+    const modal = bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("trackOrderModal")
+    );
+
+    modal.show();
+}
+
+$("#trackOrderForm").on("submit", async function (e) {
+
+    e.preventDefault();
+
+    const orderId = $("#trackOrderId").val().trim();
+    const phone = $("#trackPhone").val().trim();
+
+    const resultBox = $("#trackingResult");
+
+    resultBox.html(`
+        <div class="text-center">
+            <div class="spinner-border text-warning"></div>
+            <p class="mt-2">Looking up your order...</p>
+        </div>
+    `);
+
+    try {
+
+        const response = await fetch(`${API_URL}/orders/track`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ orderId, phone })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to find order.");
+        }
+
+        resultBox.text("Order found! Status: " + result.status);
+
+    } catch (error) {
+
+        resultBox.html(`
+            <div class="alert alert-danger">
+                ${error.message}
+            </div>
+        `);
 
     }
 
@@ -1847,6 +2190,8 @@ setTimeout(() => {
         revealElements();
 
         await loadFoods();
+        // Automatically refresh product availability every 10 seconds
+setInterval(refreshProductAvailability, 10000);
 
         renderFoods();
 
