@@ -1347,6 +1347,14 @@
                pattern="[0-9]{10}"
                placeholder="10-digit mobile number">
     </div>
+    <div class="mb-3">
+    <label class="form-label">Email Address</label>
+    <input type="email"
+           id="checkoutEmail"
+           class="form-control p-3"
+           required
+           placeholder="Enter your email address">
+    </div>
 
     <div class="mb-3">
         <label class="form-label">Delivery Address</label>
@@ -2013,6 +2021,7 @@ $("#checkoutForm").on("submit", async function (e) {
     const phone = $("#checkoutPhone").val().trim();
     const address = $("#checkoutAddress").val().trim();
     const paymentMethod = $("#checkoutPaymentMethod").val();
+    const customerEmail = $("#checkoutEmail").val().trim();
 
     const items = cart.map(item => ({
         id: item.id,
@@ -2030,6 +2039,7 @@ $("#checkoutForm").on("submit", async function (e) {
             },
             body: JSON.stringify({
                 customerName,
+                customerEmail,
                 phone,
                 address,
                 paymentMethod,
