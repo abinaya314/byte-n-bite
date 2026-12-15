@@ -86,6 +86,31 @@
         margin-left: 20px;
         position: relative;
     }
+    .nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 112, 67, 0.35);
+    border-radius: 20px;
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.admin-link:hover {
+    color: white;
+    background: #ff7043;
+    border-color: #ff7043;
+}
 
     .cart-count {
         position: absolute;
@@ -930,12 +955,16 @@
 
     <div class="nav-icons">
 
-    <button onclick="openCart()">
+<a href="/admin/index.html" class="admin-link" title="Admin Login">
+    <i class="fa-solid fa-user-shield"></i> Admin
+</a>
+
+<button onclick="openCart()">
     <i class="fa-solid fa-bag-shopping"></i>
     <span class="cart-count" id="cartCount">0</span>
-    </button>
+</button>
 
-    </div>
+</div>
 
     </div>
     </div>
